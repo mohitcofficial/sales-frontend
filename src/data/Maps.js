@@ -5,3 +5,11 @@ export const roleMap = {
   accounts: "Accounts",
   super_admin: "Super Admin",
 };
+
+export const sourceMap = {
+  mail: "Mail",
+  call: "Direct Call",
+  whatsapp: "Whatsapp",
+  meta: "Meta",
+  referral: "Referral",
+};

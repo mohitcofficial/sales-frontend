@@ -3,6 +3,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Link from "next/link";
+import { sourceMap } from "@/data/Maps";
 
 export const statusOptions = [
   {
@@ -14,7 +15,7 @@ export const statusOptions = [
   {
     value: "interested",
     label: "Interested",
-    bgColor: "#fff4d9",
+    bgColor: "#ffeec4",
     color: "#a66a00",
   },
   {
@@ -32,8 +33,8 @@ export const statusOptions = [
   {
     value: "converted",
     label: "Converted",
-    bgColor: "#e6f5ec",
-    color: "#217346",
+    bgColor: "#e2ffe8",
+    color: "#13753f",
   },
 ];
 
@@ -46,6 +47,7 @@ function PaginatedTable({ data, handleDelete }) {
           <th className={classes.th}>Phone</th>
           <th className={classes.th}>Email</th>
           <th className={classes.th}>Status</th>
+          <th className={classes.th}>Source</th>
           <th className={classes.th}>Location</th>
           <th className={classes.th}>Follow-Ups</th>
           <th className={classes.th}>Assigned</th>
@@ -83,6 +85,11 @@ function PaginatedTable({ data, handleDelete }) {
                   </span>
                 );
               })()}
+            </td>
+            <td className={classes.td}>
+              <span className={classes.statusBadge}>
+                {sourceMap[lead?.source]}
+              </span>
             </td>
             <td className={classes.td}>{lead?.location}</td>
             <td className={classes.td}>{lead?.followUps?.length}</td>
