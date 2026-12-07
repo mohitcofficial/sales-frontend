@@ -36,8 +36,12 @@
   white-space: nowrap;
 }
 
-.tr:hover {
-  background: #f9f9f9;
+.tr {
+  background: #f3f3f3;
+}
+
+.newLead {
+  background-color: #fff;
 }
 
 .flex {

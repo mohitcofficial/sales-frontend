@@ -56,7 +56,12 @@ function PaginatedTable({ data, handleDelete }) {
 
       <tbody>
         {data.map((lead) => (
-          <tr key={lead?._id} className={classes.tr}>
+          <tr
+            key={lead?._id}
+            className={`${classes.tr} ${
+              lead?.status === "new" ? classes.newLead : ""
+            }`}
+          >
             <td className={classes.td}>{lead?.name}</td>
             <td className={classes.td}>{lead?.phoneNumber}</td>
             <td className={classes.td}>{lead?.email}</td>
