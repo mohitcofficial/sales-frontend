@@ -1,0 +1,554 @@
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 12px 0 30px;
+  color: var(--text-color);
+}
+
+/* ================= HEADER ================= */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.titleRow h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+
+.heading p {
+  margin: 0;
+  color: #858585;
+  font-size: 12px;
+}
+
+.countBadge {
+  background: #eaf2f5;
+  color: var(--primary-color);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.addLeadButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  background: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.addLeadButton svg {
+  font-size: 20px;
+}
+
+.addLeadButton:hover {
+  background: transparent;
+  color: var(--primary-color);
+}
+
+/* ================= OVERVIEW ================= */
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.overviewCard {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #e9edef;
+  border-radius: 11px;
+  min-height: 105px;
+}
+
+.overviewIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 43px;
+  height: 43px;
+  border-radius: 10px;
+  background: #edf4f6;
+  color: var(--primary-color);
+}
+
+.overviewIcon svg {
+  font-size: 23px;
+}
+
+.overviewCard span {
+  display: block;
+  color: #777;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.overviewCard h3 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.overviewCard p {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: #999;
+}
+
+/* ================= FILTER SECTION ================= */
+
+.filterSection,
+.tableSection {
+  background: white;
+  border: 1px solid #e9edef;
+  border-radius: 11px;
+  padding: 19px;
+}
+
+.filterHeader,
+.tableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filterHeader h3,
+.tableHeader h3 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0 0 4px;
+}
+
+.filterHeader p,
+.tableHeader p {
+  font-size: 12px;
+  color: #929292;
+  margin: 0;
+}
+
+.resetButton {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  color: var(--primary-color);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.resetButton svg {
+  font-size: 17px;
+}
+
+.resetButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* FILTER CONTROLS */
+
+.filtersContainer {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 13px;
+  margin-top: 8px;
+  align-items: end;
+}
+
+.filterControl {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  border: 1px solid #e0e5e8;
+  background: white;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #454545;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+.filterControl:focus {
+  border-color: var(--primary-color);
+}
+
+.filterControl:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dateFilterWrapper,
+.selectWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.selectWrapper label {
+  font-size: 11px;
+  color: #777;
+  font-weight: 600;
+}
+
+.dateButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  height: 43px;
+}
+
+.dateButton > svg {
+  color: var(--primary-color);
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.dateButton span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dateButton small {
+  color: #999;
+  font-size: 10px;
+}
+
+.dateButton strong {
+  font-size: 11px;
+  font-weight: 600;
+  color: #444;
+}
+
+/* ================= DATE PICKER ================= */
+
+.datePicker {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 1000;
+  background: white;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  width: max-content;
+  max-width: calc(100vw - 30px);
+}
+
+.datePickerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.datePickerHeader h4 {
+  font-size: 13px;
+  margin: 0;
+}
+
+.datePickerHeader button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #777;
+  display: flex;
+}
+
+.datePickerHeader svg {
+  font-size: 19px;
+}
+
+.datePickerActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid #eee;
+}
+
+.datePickerActions button {
+  padding: 8px 13px;
+  border-radius: 6px;
+  border: 1px solid var(--primary-color);
+  background: white;
+  color: var(--primary-color);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.datePickerActions button:last-child {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* ================= ACTIVE FILTERS ================= */
+
+.activeFilters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.activeFilters > span:first-child {
+  font-size: 11px;
+  color: #888;
+}
+
+.filterTag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #edf4f6;
+  color: var(--primary-color);
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.filterTag button {
+  display: flex;
+  align-items: center;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.filterTag svg {
+  font-size: 14px;
+}
+
+/* ================= TABLE ================= */
+
+.tableSection {
+  padding: 19px;
+  min-width: 0;
+}
+
+.tableHeader {
+  margin-bottom: 17px;
+}
+
+/* ================= EMPTY STATE ================= */
+
+.emptyState {
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.emptyState > svg {
+  font-size: 42px;
+  color: #aab9bf;
+  margin-bottom: 12px;
+}
+
+.emptyState h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.emptyState p {
+  color: #999;
+  font-size: 12px;
+  margin: 8px 0 18px;
+}
+
+.emptyButton {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 14px;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+/* ================= PAGINATION ================= */
+
+.paginationWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 17px;
+  margin-top: 16px;
+  border-top: 1px solid #edf0f1;
+}
+
+.rowsPerPage,
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rowsPerPage span,
+.pagination span {
+  font-size: 12px;
+  color: #777;
+}
+
+.rowsPerPage select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #e0e5e8;
+  border-radius: 6px;
+  background: white;
+  color: #444;
+  outline: none;
+  font-size: 12px;
+}
+
+.pagination button {
+  padding: 7px 12px;
+  border: 1px solid #e0e5e8;
+  background: white;
+  color: var(--primary-color);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+  .filtersContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dateFilterWrapper {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    gap: 15px;
+  }
+
+  .titleRow h2 {
+    font-size: 20px;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .overview {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .overviewCard {
+    min-height: 85px;
+    padding: 13px;
+  }
+
+  .filterSection,
+  .tableSection {
+    padding: 14px;
+  }
+
+  .filtersContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .dateFilterWrapper {
+    grid-column: auto;
+  }
+
+  .datePicker {
+    left: 0;
+    right: auto;
+    max-width: calc(100vw - 30px);
+  }
+
+  .paginationWrapper {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pagination {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .addLeadButton {
+    padding: 9px 12px;
+  }
+}
