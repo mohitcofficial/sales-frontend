@@ -1,22 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import toast from "react-hot-toast";
 import {
-  X,
-  UserRound,
-  Phone,
+  Briefcase,
+  Loader2,
   Mail,
   MapPin,
-  Briefcase,
+  Phone,
   Save,
-  Loader2,
+  UserRound,
+  X,
 } from "lucide-react";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
-import styles from "./UpdateLeadModal.module.css";
-import LeadApiServices from "@/services/api/Lead.api.services";
-import AdminApiServices from "@/services/api/Admin.api.services";
 import { useAuth } from "@/context/AuthContext";
+import LeadApiServices from "@/services/api/Lead.api.services";
+import styles from "./UpdateLeadModal.module.css";
 
 const serviceOptions = [
   { value: "gst_registration", label: "GST Registration" },
@@ -326,7 +325,9 @@ export default function UpdateLeadModal({ currentLead, onClose, fetchLead }) {
                     value={formData.assignedTo}
                     onChange={handleChange}
                   >
-                    <option value="">Unassigned</option>
+                    {!currentLead.assignedTo && (
+                      <option value="">Unassigned</option>
+                    )}
                     {users
                       .filter((user) => user.isActive !== false)
                       .map((user) => (

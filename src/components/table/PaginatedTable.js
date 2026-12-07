@@ -1,9 +1,9 @@
-import classes from "./PaginatedTable.module.css";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
-import Link from "next/link";
 import { sourceMap } from "@/data/Maps";
+import DeleteIcon from "@mui/icons-material/Delete";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import { UserRoundArrowLeft } from "lucide-react";
+import Link from "next/link";
+import classes from "./PaginatedTable.module.css";
 
 export const statusOptions = [
   {
@@ -38,7 +38,7 @@ export const statusOptions = [
   },
 ];
 
-function PaginatedTable({ data, handleDelete }) {
+function PaginatedTable({ data, handleDelete, handleAssignSelf }) {
   return (
     <table className={classes.table}>
       <thead className={classes.thead}>
@@ -110,14 +110,16 @@ function PaginatedTable({ data, handleDelete }) {
                   <VisibilityIcon sx={{ fontSize: 20 }} />
                 </button>
               </Link>
-              {/* <button
-                className={classes.editButton}
-                onClick={() => {
-                  setCurrentLead(lead);
-                }}
-              >
-                <EditIcon sx={{ fontSize: 20 }} />
-              </button> */}
+              {!lead.assignedTo && (
+                <button
+                  className={classes.editButton}
+                  onClick={() => {
+                    handleAssignSelf(lead?._id);
+                  }}
+                >
+                  <UserRoundArrowLeft size={20} />
+                </button>
+              )}
               <button
                 className={classes.deleteBtn}
                 onClick={() => handleDelete(lead?._id)}

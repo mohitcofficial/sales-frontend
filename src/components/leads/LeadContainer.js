@@ -131,6 +131,20 @@ function LeadContainer() {
     }
   };
 
+  const handleAssignSelf = async (leadId) => {
+    try {
+      const data = await LeadsApiServices.assignSelf(leadId);
+
+      toast.success(data?.message || "Lead Assigned successfully To You");
+      await fetchLeadsData();
+    } catch (error) {
+      console.error("Error deleting lead:", error);
+      toast.error(error?.response?.data?.message || "Failed to assign lead");
+    } finally {
+      setLoading2(false);
+    }
+  };
+
   const handleApplyDateRange = () => {
     console.log(dateRange);
     setAppliedDateRange(dateRange);
@@ -333,7 +347,11 @@ function LeadContainer() {
         ) : (
           <>
             {leadData.length > 0 ? (
-              <PaginatedTable data={leadData} handleDelete={handleDelete} />
+              <PaginatedTable
+                data={leadData}
+                handleDelete={handleDelete}
+                handleAssignSelf={handleAssignSelf}
+              />
             ) : (
               <div className={classes.emptyState}>
                 <GroupsOutlined />

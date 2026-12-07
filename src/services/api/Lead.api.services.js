@@ -32,6 +32,12 @@ export default {
     });
     return data;
   },
+  assignSelf: async function (leadId) {
+    const { data } = await axios.get(`${LEAD_URLs.assignSelf}/${leadId}`, {
+      withCredentials: true,
+    });
+    return data;
+  },
   createFollowUp: async function (id, body) {
     const { data } = await axios.post(
       `${LEAD_URLs.createFollowUp}/${id}/followup`,
