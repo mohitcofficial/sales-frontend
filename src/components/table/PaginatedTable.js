@@ -8,8 +8,8 @@ export const statusOptions = [
   {
     value: "new",
     label: "New",
-    bgColor: "#edf2ff",
-    color: "#294b91",
+    bgColor: "#d7f4ff",
+    color: "#01266b",
   },
   {
     value: "interested",
