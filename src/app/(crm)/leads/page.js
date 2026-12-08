@@ -1,4 +1,3 @@
-import HeadingContainer from "@/components/HeadingContainer";
 import LeadContainer from "@/components/leads/LeadContainer";
 import classes from "./page.module.css";
 

@@ -139,6 +139,7 @@
   border: 1px solid #e9edef;
   border-radius: 11px;
   padding: 19px;
+  overflow: auto;
 }
 
 .filterHeader,
@@ -549,6 +550,7 @@
   }
 
   .addLeadButton {
-    padding: 9px 12px;
+    font-size: 12px;
+    padding: 8px 12px;
   }
 }

@@ -129,12 +129,12 @@ export default function QuotationsPage() {
 
   // Server-side pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [rowsPerPage, setRowsPerPage] = useState(25);
 
   const [pagination, setPagination] = useState({
     total: 0,
     page: 1,
-    limit: 10,
+    limit: 25,
     totalPages: 0,
     hasNextPage: false,
     hasPrevPage: false,
@@ -478,7 +478,6 @@ export default function QuotationsPage() {
                   setCurrentPage(1);
                 }}
               >
-                <option value={10}>10</option>
                 <option value={25}>25</option>
                 <option value={50}>50</option>
                 <option value={100}>100</option>

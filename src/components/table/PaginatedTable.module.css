@@ -3,7 +3,7 @@
   border-collapse: collapse;
   background: #fff;
   border-radius: 8px;
-  overflow: hidden;
+  overflow: auto;
 }
 
 .thead {

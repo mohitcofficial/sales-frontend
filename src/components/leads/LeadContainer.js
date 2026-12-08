@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { DateRange } from "react-date-range";
 
 import "react-date-range/dist/styles.css";
@@ -11,21 +11,18 @@ import {
   Add,
   CalendarMonth,
   Close,
-  FilterAltOutlined,
-  Refresh,
   GroupsOutlined,
-  TrendingUp,
+  Refresh,
 } from "@mui/icons-material";
 
 import classes from "./LeadContainer.module.css";
 
-import { getDate } from "@/utils/convertDate";
 import LeadsApiServices from "@/services/api/Lead.api.services";
-import AdminApiServices from "@/services/api/Admin.api.services";
+import { getDate } from "@/utils/convertDate";
 
+import Loader from "@/utils/Loader";
 import CustomSkeleton from "../CustomSkeleton";
 import PaginatedTable from "../table/PaginatedTable";
-import Loader from "@/utils/Loader";
 
 import toast from "react-hot-toast";
 
