@@ -955,23 +955,20 @@
   margin: 0;
 }
 
-.performanceAlert.good,
-.performanceAlert.achieved {
-  background: #edfaf3;
-  border-color: #ccefdc;
-  color: #168653;
+.good,
+.achieved {
+  color: #159b60;
+  background: #e9f8f0;
 }
 
-.performanceAlert.warning {
-  background: #fff8e9;
-  border-color: #f7e3b4;
-  color: #a66c08;
+.warning {
+  color: #d58b08;
+  background: #fff5dc;
 }
 
-.performanceAlert.danger {
-  background: #fff0ef;
-  border-color: #ffd1ce;
-  color: #d13f3f;
+.danger {
+  color: #dc4141;
+  background: #fff0f0;
 }
 
 /* RESPONSIVE */
