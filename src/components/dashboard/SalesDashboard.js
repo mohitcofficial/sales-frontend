@@ -260,11 +260,13 @@ export default function SalesDashboard() {
   ];
 
   // Current month target calculations
+  // Current month target calculations (Employee Dashboard)
+
   const monthlyTarget = Math.max(0, Number(user?.target) || 0);
 
   const currentMonthRevenue = Math.max(
     0,
-    Number(getCurrentValue(currentKpis.totalProfit?.current)) || 0,
+    getCurrentValue(currentKpis.totalProfit?.current),
   );
 
   const daysInMonth = new Date(
@@ -276,44 +278,60 @@ export default function SalesDashboard() {
   const daysElapsed = today.getDate();
   const daysLeft = daysInMonth - daysElapsed;
 
-  // Target achievement
+  // Actual achievement against the full monthly target
   const targetAchievement =
     monthlyTarget > 0 ? (currentMonthRevenue / monthlyTarget) * 100 : 0;
 
   const progressPercentage = Math.min(targetAchievement, 100);
 
-  const remainingTarget = Math.max(monthlyTarget - currentMonthRevenue, 0);
+  // Expected profit based on elapsed days
+  const expectedRevenue =
+    monthlyTarget > 0 ? monthlyTarget * (daysElapsed / daysInMonth) : 0;
 
-  // Expected achievement based on elapsed days
-  const expectedRevenue = monthlyTarget * (daysElapsed / daysInMonth);
-
-  const isBehindTarget =
-    monthlyTarget > 0 && currentMonthRevenue < expectedRevenue;
+  // Compare actual profit with expected profit
+  const revenueDifference = currentMonthRevenue - expectedRevenue;
 
   const isTargetAchieved =
     monthlyTarget > 0 && currentMonthRevenue >= monthlyTarget;
 
-  // Daily revenue required to achieve target
+  const isBehindTarget =
+    monthlyTarget > 0 &&
+    !isTargetAchieved &&
+    currentMonthRevenue < expectedRevenue;
+
+  const isOnTrack =
+    monthlyTarget > 0 &&
+    !isTargetAchieved &&
+    currentMonthRevenue >= expectedRevenue;
+
+  // Remaining target and required daily profit
+  const remainingTarget = Math.max(monthlyTarget - currentMonthRevenue, 0);
+
   const dailyRequired =
     daysLeft > 0 ? remainingTarget / daysLeft : remainingTarget;
 
-  // Projected month-end revenue based on current daily average
+  // Projected month-end profit
   const projectedRevenue =
     daysElapsed > 0 ? (currentMonthRevenue / daysElapsed) * daysInMonth : 0;
 
-  const targetStatus = isTargetAchieved
-    ? "achieved"
-    : targetAchievement >= 80
-      ? "good"
-      : targetAchievement >= 50
-        ? "warning"
-        : "danger";
+  // Status is based on expected progress, not full target achievement %
+  const targetStatus =
+    monthlyTarget <= 0
+      ? "warning"
+      : isTargetAchieved
+        ? "achieved"
+        : isOnTrack
+          ? "good"
+          : "danger";
 
-  const performanceMessage = isTargetAchieved
-    ? "Congratulations! You have achieved your monthly target."
-    : isBehindTarget
-      ? "You are falling behind your monthly target."
-      : "Great progress! You are currently on track to achieve your target.";
+  const performanceMessage =
+    monthlyTarget <= 0
+      ? "Monthly target not configured."
+      : isTargetAchieved
+        ? "Congratulations! You have achieved your monthly target."
+        : isBehindTarget
+          ? "You are falling behind your expected monthly target."
+          : "Great progress! You are on track to achieve your monthly target.";
 
   const handleApplyDateRange = () => {
     setAppliedDateRange(dateRange);
@@ -583,10 +601,10 @@ export default function SalesDashboard() {
 
                 <p>
                   {isTargetAchieved
-                    ? `You have exceeded your monthly target by ₹${(currentMonthRevenue - monthlyTarget).toLocaleString("en-IN")}. Keep up the excellent work!`
+                    ? `You have achieved your monthly target with an additional profit of ₹${(currentMonthRevenue - monthlyTarget).toLocaleString("en-IN")}.`
                     : isBehindTarget
-                      ? `You are ₹${Math.ceil(expectedRevenue - currentMonthRevenue).toLocaleString("en-IN")} behind the expected pace. You need to generate approximately ₹${Math.ceil(dailyRequired).toLocaleString("en-IN")} per day over the remaining ${daysLeft} days to reach your target.`
-                      : `You need ₹${Math.ceil(dailyRequired).toLocaleString("en-IN")} per day to complete your remaining target. Keep maintaining your current momentum!`}
+                      ? `You are ₹${Math.ceil(Math.abs(revenueDifference)).toLocaleString("en-IN")} behind your expected pace. You need to generate approximately ₹${Math.ceil(dailyRequired).toLocaleString("en-IN")} per day over the remaining ${daysLeft} days to reach your target.`
+                      : `You are ₹${Math.floor(revenueDifference).toLocaleString("en-IN")} ahead of your expected pace. You need ₹${Math.ceil(dailyRequired).toLocaleString("en-IN")} per day to complete your remaining target.`}
                 </p>
               </div>
             </div>
