@@ -39,34 +39,51 @@
   gap: 10px;
 }
 
-.backButton,
-.printButton {
+.backButton {
   height: 42px;
   border: 1px solid #e3e7ef;
   border-radius: 9px;
   background: #fff;
-  color: #334155;
+  color: var(--primary-color);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   cursor: pointer;
+  background-color: transparent;
+  font-family: inherit;
 }
 
 .backButton {
+  background-color: transparent;
   width: 42px;
   flex-shrink: 0;
 }
 
 .printButton {
-  padding: 0 16px;
+  border: 1px solid #e3e7ef;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  background-color: transparent;
+  font-family: inherit;
+  padding: 12px 16px;
   font-weight: 600;
   font-size: 13px;
+  border: 1px solid var(--primary-color);
 }
 
-.backButton:hover,
-.printButton:hover {
+.backButton:hover {
   background: #f0f2f7;
+}
+
+.printButton:hover {
+  color: #e99e13;
 }
 
 .editButton,
@@ -75,15 +92,16 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 16px;
+  padding: 12px 16px;
   border: 1px solid var(--primary-color);
   border-radius: 8px;
-  background: #fff;
+  background: transparent;
   color: var(--primary-color);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s ease;
+  font-family: inherit;
 }
 
 .editButton:hover,
