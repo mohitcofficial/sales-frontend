@@ -38,6 +38,7 @@ function EditQuotationModal({ quotation, setShowEditModal, fetchQuotation }) {
         validUntil: editForm.validUntil,
         notes: editForm.notes,
         terms: editForm.terms,
+        summaryVisibility: editForm.summaryVisibility,
       };
 
       await QuotationApiServices.updateQuotation(quotation._id, payload);
