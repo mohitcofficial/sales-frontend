@@ -32,7 +32,7 @@ export default {
     return data;
   },
   updateQuotation: async function (id, body) {
-    const { data } = await axios.get(
+    const { data } = await axios.put(
       `${QUOTATION_URLs.updateQuotation}/${id}`,
       body,
       {

@@ -13,14 +13,25 @@ export default function PriceSummary({ form, updateField, calculations }) {
 
   return (
     <section className={styles.card}>
-      <div className={styles.cardHeader}>
-        <div className={styles.sectionIcon}>
-          <Calculator size={19} />
-        </div>
+      <div className={`${styles.cardHeader} ${styles.spaceBetween}`}>
+        <div className={styles.leftHeading}>
+          <div className={styles.sectionIcon}>
+            <Calculator size={19} />
+          </div>
 
-        <div>
-          <h2>Price Summary</h2>
-          <p>Quotation amount breakdown</p>
+          <div>
+            <h2>Price Summary</h2>
+            <p>Quotation amount breakdown</p>
+          </div>
+        </div>
+        <div className={styles.rightHeading}>
+          <label>Summary Visibility :</label>
+          <input
+            type="checkbox"
+            checked={form.summaryVisibility}
+            className={styles.summaryCheck}
+            onChange={(e) => updateField("summaryVisibility", e.target.checked)}
+          />
         </div>
       </div>
 

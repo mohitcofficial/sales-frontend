@@ -23,6 +23,7 @@ export const createInitialForm = () => ({
   taxMode: "exclusive",
   notes: "",
   terms: "",
+  summaryVisibility: true,
   items: [createEmptyItem()],
 });
 

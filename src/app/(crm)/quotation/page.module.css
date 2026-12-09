@@ -73,6 +73,17 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 23px;
+  gap: 12px;
+}
+
+.spaceBetween {
+  justify-content: space-between;
+}
+
+.leftHeading {
+  gap: 12px;
+  display: flex;
+  align-items: center;
 }
 
 .sectionIcon {
@@ -98,6 +109,20 @@
   margin: 5px 0 0;
   font-size: 12px;
   color: #9396a8;
+}
+
+.rightHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rightHeading label {
+  font-size: 13px;
+}
+.summaryCheck {
+  width: 22px;
+  height: 22px;
 }
 
 .formGroup {

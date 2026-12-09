@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import styles from "./EditQuotationModal.module.css";
 import QuotationApiServices from "@/services/api/Quotation.api.services";
+import toast from "react-hot-toast";
 
 function EditQuotationModal({ quotation, setShowEditModal, fetchQuotation }) {
   const [saving, setSaving] = useState(false);
@@ -15,6 +16,7 @@ function EditQuotationModal({ quotation, setShowEditModal, fetchQuotation }) {
       : "",
     notes: quotation.notes || "",
     terms: quotation.terms || "",
+    summaryVisibility: quotation.summaryVisibility || true,
   });
 
   const handleItemChange = (index, field, value) => {
@@ -38,7 +40,7 @@ function EditQuotationModal({ quotation, setShowEditModal, fetchQuotation }) {
         terms: editForm.terms,
       };
 
-      await QuotationApiServices.update(id, payload);
+      await QuotationApiServices.update(quotation._id, payload);
       fetchQuotation();
 
       setShowEditModal(false);
@@ -209,6 +211,21 @@ function EditQuotationModal({ quotation, setShowEditModal, fetchQuotation }) {
                   <option value="inclusive">Tax Inclusive</option>
                   <option value="none">No Tax</option>
                 </select>
+              </div>
+
+              <div className={styles.rightHeading}>
+                <label>Summary Visibility :</label>
+                <input
+                  type="checkbox"
+                  checked={editForm.summaryVisibility}
+                  className={styles.summaryCheck}
+                  onChange={(e) =>
+                    setEditForm((prev) => ({
+                      ...prev,
+                      summaryVisibility: e.target.checked,
+                    }))
+                  }
+                />
               </div>
 
               <div className={styles.formGroupFull}>

@@ -515,7 +515,12 @@ export default function QuotationDetailsPage() {
             <section className={styles.summaryCard}>
               <div className={styles.summaryHeader}>
                 <div>
-                  <h3>Price Summary</h3>
+                  <h3>
+                    Price Summary
+                    {quotation.summaryVisibility
+                      ? " (Visible)"
+                      : " (Not Visible)"}
+                  </h3>
                   <p>Quotation amount breakdown</p>
                 </div>
 

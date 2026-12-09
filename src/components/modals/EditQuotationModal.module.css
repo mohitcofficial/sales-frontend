@@ -107,7 +107,7 @@
 .formGroup select,
 .formGroupFull input,
 .formGroupFull textarea {
-  width: 100%;
+  /* width: 100%; */
   padding: 11px 12px;
   border: 1px solid #dbe1ea;
   border-radius: 7px;
@@ -115,6 +115,10 @@
   outline: none;
   color: #172b4d;
   background: #fff;
+}
+
+.formGroupFull textarea {
+  resize: none;
 }
 
 .formGroup input:focus,
@@ -127,6 +131,20 @@
   margin-top: 30px;
   padding-top: 25px;
   border-top: 1px solid #e5e7eb;
+}
+
+.rightHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rightHeading label {
+  font-size: 13px;
+}
+.summaryCheck {
+  width: 22px;
+  height: 22px;
 }
 
 .itemEditCard {
